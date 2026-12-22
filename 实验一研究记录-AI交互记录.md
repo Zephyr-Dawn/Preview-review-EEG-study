@@ -558,3 +558,9 @@ TS=(EEG OR electroencephalogra* OR ERP OR ERPs OR "event-related potential*") AN
 **仍未完成。** 机构 WoS 实检与文献库筛选、外部候选全文精读、论文原始数据与代码复现、实验脚本确认、预实验及 EEG 统计分析。本记录后续按阶段追加。
 
 </details>
+
+### 2026-12-22　Feng 等（2025）精读补记
+
+[文献目录](notes/README.md) · [逐项解读与个人注解](notes/Feng-2025.md) · [作者补充材料](https://pmc-oa-opendata.s3.amazonaws.com/PMC12079370.1/ADVS-12-2416610-s001.docx)
+
+补核了知识事件的句末切分规则、表 S3 的材料分配和表 S4 的三类例题。图 5F 比较回忆当时的解码与口述，图 7A 换用随后讲授期的解码。图 7D、7E 的有效观测数、不等长事件的对齐方式仍待核实。读论文时先区分事件的语义相似和关系方向，再评估能否用独立题目检验理解。
