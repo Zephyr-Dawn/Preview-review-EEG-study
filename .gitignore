@@ -1,0 +1,54 @@
+# Public repository. Start closed, then opt in only known reading material,
+# research notes and source files. Adding a new PDF needs an explicit entry.
+*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/AGENTS.md
+!/record.md
+!/实验一研究记录-AI交互记录.md
+!/实验一精读与检索.html
+!/Feng 等 - 2025 - A Rapid Cortical Learning Process Supporting Students’ Knowledge Construction During Real Classroom.pdf
+
+# Notes and source code. Review text for participant information before staging.
+!/notes/
+!/notes/**/
+!/notes/**/*.md
+!/analysis/
+!/analysis/**/
+!/src/
+!/src/**/
+!/scripts/
+!/scripts/**/
+!/tests/
+!/tests/**/
+!*.py
+!*.m
+!*.R
+!*.r
+!*.jl
+!*.sh
+!*.ps1
+!/requirements.txt
+!/pyproject.toml
+!/environment.yml
+
+# Never stage local data, exported results, presentations, or notebook output.
+**/[Dd]ata/
+**/[Rr]aw/
+**/[Pp]rivate/
+**/[Ll]ocal-only/
+**/[Dd]erivatives/
+**/[Ss]ourcedata/
+**/[Rr]esults/
+**/[Oo]utput/
+**/[Ee]xports/
+**/[Ss]ub-*/
+**/原始数据/
+**/脑电数据/
+**/.*/
+**/__pycache__/
+*.ppt*
+*.PPT*
+*.key
+*.ipynb
