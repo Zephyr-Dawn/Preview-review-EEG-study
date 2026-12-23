@@ -6,6 +6,8 @@
 | --- | --- | --- |
 | [Feng 等，2025，Advanced Science](https://doi.org/10.1002/advs.202416610) | [先回忆再听课，学生会重新组织知识吗？](Feng-2025.md) | 正文、图 1–8、补充材料中的事件标注规则与测验例题 |
 
+**按研究问题选读**　[实验一的五个方法问题与 11 篇参考论文](experiment-1-methods.md)整理了设计判断、跨学科检索词和可借鉴的比较。该导读与全文精读分开记录。
+
 个人研究手记见 [record.md](../record.md)。[在线研究记录](https://github.com/Zephyr-Dawn/Preview-review-EEG-study/blob/main/实验一研究记录-AI交互记录.md)另存实验设计讨论、计算示例和待筛选的文献。只检索到题录或摘要的文章不计入全文精读。
 
 ## 阅读约定
