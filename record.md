@@ -1,100 +1,126 @@
+# 实验一 · 研究手记
+
+[研究目的](#研究目的) · [文献支持](#文献支持) · [EEG 处理](#eeg-处理) · [RSA 表征相似性分析](#rsa-表征相似性分析) · [统计分析](#统计分析)
+
 ## 研究目的
 
-#### 探究问题：
+### 探究问题
 
 **一、对教学方式影响的探究**：（什么时候预习、复习）
 
-- R2vsR3，比较预习+回忆后讲授和直接讲授对视觉及语义神经表征的影响；
-- R1vsR4，比较讲授前回忆与讲授后回忆下，图像记忆提取与知识表征的差异；
+- **R2 vs R3**，比较预习 + 回忆后讲授和直接讲授对视觉及语义神经表征的影响；
+- **R1 vs R4**，比较讲授前回忆与讲授后回忆下，图像记忆提取与知识表征的差异；
 
 **二、对预习材料影响的探究**：（怎么预习）
 
-- R5vsR1，比较单独图片预习与图文预习对记忆提取以及知识关系重建的影响；
-- R6vsR2，比较单独图片预习与图文预习对讲授过程中知识表征与建构的影响；
+- **R5 vs R1**，比较单独图片预习与图文预习对记忆提取以及知识关系重建的影响；
+- **R6 vs R2**，比较单独图片预习与图文预习对讲授过程中知识表征与建构的影响；
 
-#### 文献支持：
+### 文献支持
 
-- **实验条件**：LH（混合式教学，预习+回忆+讲授，文献中指示低结构化->高结构化教学） vs H-only（无预习直接讲授，文献中指示仅依赖高结构化教学） vs HL（无预习但讲授后回忆，复习）
-- **文献展示研究结果**：LH组学习效果>H-only组；LH组学习效果≈HL组
-- **文献RSA分析主要结论**：
-  ①LH组知识结构主要在MFC（额中皮层）表征，H-only组知识结构主要在TPJ（右侧颞顶联合区）表征；
-  ②LH组MFC中发现显著边界效应反转，H-only组TPJ发现显著边界效应---LH组进行知识重构；
-  ③LH组MFC在回忆阶段与讲授阶段的知识结构显著正相关；HL组讲授阶段TPJ与回忆阶段MFC知识表征显著正相关---教学阶段相互促进
-- **pISC分析结论**：LH组行为pISC与MFC pISC负相关，学生之间学习知识的重构方式不同->学习表现好
+> Feng 等（2025） · [A Rapid Cortical Learning Process Supporting Students’ Knowledge Construction During Real Classroom Teaching](https://doi.org/10.1002/advs.202416610)
+
+**实验条件**　LH vs H-only vs HL
+
+- **LH**（混合式教学，预习 + 回忆 + 讲授，文献中指示低结构化 → 高结构化教学）
+- **H-only**（无预习直接讲授，文献中指示仅依赖高结构化教学）
+- **HL**（无预习但讲授后回忆，复习）
+
+**文献展示研究结果**
+
+- LH 组学习效果 > H-only 组
+- LH 组学习效果 ≈ HL 组
+
+**文献 RSA 分析主要结论**
+
+1. LH 组知识结构主要在 MFC（额中皮层）表征，H-only 组知识结构主要在 TPJ（右侧颞顶联合区）表征；
+2. LH 组 MFC 中发现显著边界效应反转，H-only 组 TPJ 发现显著边界效应——LH 组进行知识重构；
+3. LH 组 MFC 在回忆阶段与讲授阶段的知识结构显著正相关；HL 组讲授阶段 TPJ 与回忆阶段 MFC 知识表征显著正相关——教学阶段相互促进
+
+**pISC 分析结论**
+
+LH 组行为 pISC 与 MFC pISC 负相关，学生之间学习知识的重构方式不同 → 学习表现好
 
 ## 数据处理方法
 
-#### EEG处理：
+[方法图解](notes/EEG-methods.md#方法图解) · [方法文献](notes/EEG-methods.md#方法依据) · [检索式](notes/EEG-methods.md#检索式)
 
-- **行为分析**
-- **EEG频谱与时频分析**：额中θ功率--记忆加工与认知控制相关活动；顶枕区α功率--视觉加工与注意力变化；事件相关点位ERP；脑活动与成绩的关联性
-- **RSA表征相似性分析**：
-  - 根据图片视觉特征、知识节点及逻辑关系分别构建视觉RDM和知识RDM。
-  - 提取各知识事件对应的多通道EEG特征，计算事件间的相关距离，构建EEG RDM。
-  - 采用Spearman偏相关分析，控制视觉差异后计算EEG与知识关系的表征相似性，反向计算视觉表征指标。
+### EEG 处理
 
-#### 统计分析
+**行为分析**
 
-- **配对t检验/配对置换检验**：比较同一被试不同实验条件下的EEG指标和RSA系数。
-- **二项逻辑混合效应模型GLMM**：分析教学条件、测验时点及题型对逐题作答正确率的影响。
-- **线性混合效应模型LME**：分析教学条件对连续型脑电指标的影响，考虑被试、材料及实验场次差异。
-- **基于簇的置换检验**：分析多电极、时间和频率维度上的条件差异。
-- **RSA偏相关分析**：区分视觉特征与知识关系对脑电表征的独立贡献。
-- **多重比较校正**：预设主要对比采用Holm校正，大规模探索性检验采用BH-FDR校正。
+> Feng 等（2025）图 1 · [A Rapid Cortical Learning Process Supporting Students’ Knowledge Construction During Real Classroom Teaching](https://doi.org/10.1002/advs.202416610)
 
----
+**EEG 频谱与时频分析**
 
-## 2026-12-23　实验一的优先级与方法依据
+> Keil 等（2022） · [Recommendations and publication guidelines for studies using frequency domain and time‐frequency domain analyses of neural time series](https://doi.org/10.1111/psyp.14052)
 
-> **补记（Codex）**　上方保留个人手稿。以下记录当前研究范围和候选分析依据。课题组提供选题和数据，先按现有实验回答四个问题。所有方法都要先核对原文和数据条件，目前没有本项目实测结果。
+**额中 θ 功率** —— 记忆加工与认知控制相关活动
+
+> Herweg 等（2020） · [Theta Oscillations in Human Memory](https://doi.org/10.1016/j.tics.2019.12.006)
 >
-> [方法论文、分区核验与 17 条 WoS 检索式](notes/EEG-methods.md) · [四组对比的检索入口](notes/EEG-methods.md#四组对比) · [Feng 原文精读](notes/Feng-2025.md)
+> Cavanagh 与 Frank（2014） · [Frontal theta as a mechanism for cognitive control](https://doi.org/10.1016/j.tics.2014.04.012)
 
-### 保底版 · 四组问题全部保留
+**顶枕区 α 功率** —— 视觉加工与注意力变化
 
-| 比较 | 首先回答什么 | 解释前要核对什么 |
-| --- | --- | --- |
-| R2 − R3 | 完整图讲授时，预习并回忆后与直接听讲的视觉和语义表征有何差异？ | 预习、回忆、测验和熟悉度一起变化。只能比较两套学习经历。 |
-| R1 − R4 | 遮挡图回忆时，预习后与听讲后的图像提取、知识表征有何差异？ | R4 在回忆后测之后。没有另行补答时，仅凭静默 EEG 不能判断具体内容是否提取正确。 |
-| R5 − R1 | 讲前回忆时，图文相对纯图预习，图像提取和知识关系重建有何差异？ | 文字是否额外给出关键关系、遮挡后还剩哪些线索。 |
-| R6 − R2 | 完整图讲授时，图文相对纯图预习，视觉、语义及知识关系表征有何差异？ | 检查材料、讲解内容和已有知识的可比性，不能仅从功率推断知识建构。 |
+> Klimesch（2012） · [Alpha-band oscillations, attention, and controlled access to stored information](https://doi.org/10.1016/j.tics.2012.10.007)
 
-同一学生三条流程。H-only 和 HL 是无预习流程的两个评价节点。口头回忆 L 与 R1、R4、R5 的静默回忆分别记录。四组对比均应交代可用证据、效应方向、区间和无法判定的部分。若关键标记不足，保留该问题，说明缺口，不能用另一种指标替它作答。
+**事件相关点位 ERP**
 
-**进阶版暂存。** 四组问题完成后，若时间允许再向课题组提出拓展。本轮不增加研究问题、采集任务或额外模型。分析顺序为 EEG 处理和指标提取 → 表征相似性分析（RSA）→ 统计检验 → 统计复核 → 神经、心理和教育解释。
+> Clayson 与 Miller（2017） · [Psychometric considerations in the measurement of event-related brain potentials: Guidelines for measurement and reporting](https://doi.org/10.1016/j.ijpsycho.2016.09.005)
 
-### 第一步　EEG 数据如何支持四组比较
+**脑活动与成绩的关联性**
 
-| 方法 | 从数据得到什么 | 直接阅读依据 |
-| --- | --- | --- |
-| 事件对齐与质控 | 区分图初现、持续讲解和遮挡提示。把知识事件、题号和 EEG 时间对应起来。逐条件记录坏导、伪迹、参考、滤波和保留量，按需检查独立成分分析（ICA）。 | [E1 Pernet 等 2020](https://doi.org/10.1038/s41593-020-00709-0)、[E7 Pedroni、Bahreini、Langer 2019](https://doi.org/10.1016/j.neuroimage.2019.06.046)、[E5 Davidesco 等 2023](https://doi.org/10.1177/09567976231163872) |
-| 频谱与时频 | 对可比片段估计功率谱密度，按频带汇总。关心变化过程时看时频功率。额中线 θ 和后部 α 先作为候选指标，电极、窗口和频段边界待定。 | [E2 Keil 等 2022](https://doi.org/10.1111/psyp.14052)、[E4 Xie 等 2025](https://doi.org/10.1038/s41539-025-00376-5) |
-| 事件相关电位（ERP） | 有可靠触发、可比基线及足够有效试次时，比较图初现或遮挡提示锁定的电位。检查测量可靠性。 | [E6 Keil 等 2014](https://doi.org/10.1111/psyp.12147)、[E3 Clayson、Miller 2017](https://doi.org/10.1016/j.ijpsycho.2016.09.005) |
-| 多通道 EEG 表征差异矩阵（RDM） | 对同一学生、同一 R 段的每个事件保留多导向量。图初现可用电位，持续阶段可另评估功率模式。按事件对计算 1 − Pearson 相关，得到一张距离表。两类特征分开验证。 | [M1 Weber 等 2024](https://doi.org/10.1016/j.isci.2024.111149)、[M4 Lee 等 2022](https://doi.org/10.1162/jocn_a_01871)、[M6 Liu 等 2023](https://doi.org/10.1038/s41539-023-00209-3) |
-| 视觉、语义与知识关系模型 | 用实际可见画面建视觉模型。概念相近程度与节点、箭头方向、上下游路径分别定义。原文提供了分离外观与概念、表征事件关系的先例。具体机制图评分规则仍是本项目设想。 | [Bracci 与 Op de Beeck，2016](https://doi.org/10.1523/JNEUROSCI.2314-15.2016)、[M2 Kim 等 2026](https://doi.org/10.1167/jov.26.8.2)、[M7 Bellmund 等 2022](https://doi.org/10.1038/s41467-022-30984-3) |
-| RSA 与偏秩相关 | 对齐三类矩阵的事件编号，取共同有效的非对角事件对。比较 EEG 与知识距离的 Spearman 相关，另控制视觉距离并反向检验。若模型排序重合，不能估计各自独立的关系。 | [M2 Kim 等 2026](https://doi.org/10.1167/jov.26.8.2)、[M3 Nili 等 2014](https://doi.org/10.1371/journal.pcbi.1003553)、[M5 Dobs 等 2019](https://doi.org/10.1038/s41467-019-09239-1) |
+> Davidesco 等（2023）图 3 · [The Temporal Dynamics of Brain-to-Brain Synchrony Between Students and Teachers Predict Learning Outcomes](https://doi.org/10.1177/09567976231163872)
 
-**两类输出不要混用。** 区域平均功率描述活动强弱，多导模式描述不同事件之间的相似性。这里采用后者配合可区分的内容模型，直接检验表征问题。相关距离需要非恒定向量。先核对每图是否重复，能否按独立重复检查矩阵可靠性。单次呈现不能套用重复试次的信度。若只有整段回忆起止，不能假定某一秒对应某一节点。
+### RSA 表征相似性分析
 
-### 第二步　统计分析与复核
+> Nili 等（2014） · [A Toolbox for Representational Similarity Analysis](https://doi.org/10.1371/journal.pcbi.1003553)
 
-| 要检验的对象 | 候选方法与适用条件 | 阅读依据 |
-| --- | --- | --- |
-| 每人每段一个 EEG 或 RSA 系数 | 按上述方向先算被试内差值，报告有效人数、均差、95% 置信区间及效应量。差值符合条件时用配对 t 检验。满足可交换性或独立差值在零假设下对称时，可按设计做配对置换或符号翻转。 | [S1 Lakens 2013](https://doi.org/10.3389/fpsyg.2013.00863)、[S2 Winkler 等 2014](https://doi.org/10.1016/j.neuroimage.2014.01.060) |
-| 同一学生多事件的连续 EEG 指标 | 线性混合效应模型（LME）考虑学生和材料的重复测量，核对条件与材料能否分开估计。 | [S3 Baayen、Davidson、Bates 2008](https://doi.org/10.1016/j.jml.2007.12.005)、[Westfall 等，2014](https://doi.org/10.1037/xge0000014) |
-| 记忆、理解、应用逐题正误 | 二项逻辑混合模型（GLMM）。比较记忆与理解增益时直接检验条件 × 时点 × 题型。考察脑行为联系时另问 EEG 指标 × 题型。 | [S4 Jaeger 2008](https://doi.org/10.1016/j.jml.2007.11.007)、[S9 Nieuwenhuis、Forstmann、Wagenmakers 2011](https://doi.org/10.1038/nn.2886)、[E5 Davidesco 等 2023](https://doi.org/10.1177/09567976231163872) |
-| 多电极、多时间或时频搜索 | 有明确邻接关系和可交换单位时，考虑簇置换。显著簇不单独确定加工开始的毫秒或脑区。 | [S5 Maris、Oostenveld 2007](https://doi.org/10.1016/j.jneumeth.2007.03.024)、[S6 Sassenhagen、Draschkow 2019](https://doi.org/10.1111/psyp.13335) |
-| 多项候选检验 | 若预先只定一个主指标并把四个对比列为同一检验族，可用 Holm。视觉与关系都作为主要证据时须把增加的检验纳入预设范围。探索性分析按依赖条件考虑 BH-FDR 等方法。 | [S7 Holm 1979](https://www.jstor.org/stable/4615733)、[S8 Benjamini、Hochberg 1995](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)、[S10 Benjamini、Yekutieli 2001](https://doi.org/10.1214/aos/1013699998) |
+根据图片视觉特征、知识节点及逻辑关系分别构建 **视觉 RDM** 和 **知识 RDM**。
 
-**复核顺序。** 先检查独立单位、有效事件数、时点和配对方向，再复算系数、区间、原始与校正后的 p 值。矩阵里的事件对共用事件，不能按独立学生计算显著性。单段相关是否高于零，与同一学生两段系数是否不同，是两个问题。前者需要适配矩阵及时间结构的零模型。后者以配对差或相应模型对比为准。依据见 [M3 Nili 等 2014](https://doi.org/10.1371/journal.pcbi.1003553)、[S2 Winkler 等 2014](https://doi.org/10.1016/j.neuroimage.2014.01.060)、[S9 Nieuwenhuis、Forstmann、Wagenmakers 2011](https://doi.org/10.1038/nn.2886)、[Schütt 等，2023](https://doi.org/10.7554/eLife.82566)。
+> Bracci 与 Op de Beeck（2016） · [Dissociations and Associations between Shape and Category Representations in the Two Visual Pathways](https://doi.org/10.1523/JNEUROSCI.2314-15.2016)
+>
+> Feng 等（2025）图 2 · [A Rapid Cortical Learning Process Supporting Students’ Knowledge Construction During Real Classroom Teaching](https://doi.org/10.1002/advs.202416610)
 
-### 第三步　解释与文献取舍
+**Q：我最后拿到的数据是只有脑电的EEG数据，还是会有关于图片、视觉的数据？我只能构建EEG RDM还是可以构建出视觉、知识RDM进行综合分析？**
 
-- **神经层面。** θ 可能涉及控制或记忆过程，α 可能涉及注意与抑制，方向依任务而变。头皮电极不能直接代替 Feng 的 fNIRS 脑区。见 [I1 Cavanagh、Frank 2014](https://doi.org/10.1016/j.tics.2014.04.012)、[I2 Klimesch 2012](https://doi.org/10.1016/j.tics.2012.10.007)、[I3 Herweg、Solomon、Kahana 2020](https://doi.org/10.1016/j.tics.2019.12.006)、[I4 Feng 等 2025](https://doi.org/10.1002/advs.202416610)。
-- **心理层面。** 区分可见线索、正确提取、要素记忆与关系理解。重构相似度和内容重合度都不能代替个人理解成绩。见 [Moccia 等，2025](https://doi.org/10.1111/ejn.70194)、[McCrudden 等，2007](https://doi.org/10.1016/j.cedpsych.2005.11.002)。
-- **教育层面。** 结合预习前后、额外测验、反馈及文字新增信息解释四组差异。预习后的前测不能估计预习前到预习后的总变化。见 [Schutte 等，2026](https://doi.org/10.1002/acp.70299)、[Chandler 与 Sweller，1991](https://doi.org/10.1207/s1532690xci0804_2)、[Butler，2010](https://doi.org/10.1037/a0019902)。
-- **手稿复核。** Feng 图 1F 的 p = .304 不能证明 LH 与 HL 等效。图 5F 的 p = .030 对应回忆当时，图 7A 的跨阶段匹配 p = .077。图 7F 的行为 pISC 衡量正确回忆内容重叠。图 7D/E 的统计疑点见[精读记录](notes/Feng-2025.md)，不把它们作为已核实的效应量。
+提取各知识事件对应的多通道 EEG 特征，计算事件间的相关距离，构建 **EEG RDM**。
 
-**分区核对。** 按 [2026 年 6 月发布的 2025 年度 JIF 分区表](https://uefiscdi.gov.ro/resource-832709-JCR-2025.iunie-2026.site.pdf)，上轮 11 篇中查到 SCIE Q1 一篇、SSCI Q1 三篇，另五篇在所核学科为 Q2 或 Q3，余下两篇分别为会议论文、当期无 JIF 分区的期刊论文。Feng 另计。优先读与方法直接匹配的高分区研究和学会指南，保留 Holm 等方法原始出处。发表年分区需另查。尚未用机构 WoS 实检。
+> Weber 等（2024） · [Correlates of implicit semantic processing as revealed by representational similarity analysis applied to EEG](https://doi.org/10.1016/j.isci.2024.111149)
 
-后续每次采用方法，补记原文链接、支持的具体步骤、与本实验不同之处及最终取舍。没有直接文献支持的参数或指标，保留为待验证设想。
+采用 **Spearman 偏相关分析**，控制视觉差异后计算 EEG 与知识关系的表征相似性，反向计算视觉表征指标。
+
+> Liu 等（2023） · [Seeking the neural representation of statistical properties in print during implicit processing of visual words](https://doi.org/10.1038/s41539-023-00209-3)
+>
+> Kim 等（2026）图 3 · [Disentangling objects' contextual associations from perceptual and conceptual attributes using time-resolved neural decoding](https://doi.org/10.1167/jov.26.8.2)
+
+### 统计分析
+
+**配对 t 检验 / 配对置换检验**：比较同一被试不同实验条件下的 EEG 指标和 RSA 系数。
+
+> Lakens（2013） · [Calculating and reporting effect sizes to facilitate cumulative science: a practical primer for t-tests and ANOVAs](https://doi.org/10.3389/fpsyg.2013.00863)
+>
+> Winkler 等（2014） · [Permutation inference for the general linear model](https://doi.org/10.1016/j.neuroimage.2014.01.060)
+
+**二项逻辑混合效应模型 GLMM**：分析教学条件、测验时点及题型对逐题作答正确率的影响。
+
+> Jaeger（2008） · [Categorical data analysis: Away from ANOVAs (transformation or not) and towards logit mixed models](https://doi.org/10.1016/j.jml.2007.11.007)
+
+**线性混合效应模型 LME**：分析教学条件对连续型脑电指标的影响，考虑被试、材料及实验场次差异。
+
+> Baayen 等（2008） · [Mixed-effects modeling with crossed random effects for subjects and items](https://doi.org/10.1016/j.jml.2007.12.005)
+
+**基于簇的置换检验**：分析多电极、时间和频率维度上的条件差异。
+
+> Maris 与 Oostenveld（2007） · [Nonparametric statistical testing of EEG- and MEG-data](https://doi.org/10.1016/j.jneumeth.2007.03.024)
+
+**RSA 偏相关分析**：区分视觉特征与知识关系对脑电表征的独立贡献。
+
+> Kim 等（2026）图 3 · [Disentangling objects' contextual associations from perceptual and conceptual attributes using time-resolved neural decoding](https://doi.org/10.1167/jov.26.8.2)
+
+**多重比较校正**：预设主要对比采用 Holm 校正，大规模探索性检验采用 BH-FDR 校正。
+
+> Holm（1979） · [A Simple Sequentially Rejective Multiple Test Procedure](https://www.jstor.org/stable/4615733)
+>
+> Benjamini 与 Hochberg（1995） · [Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing](https://doi.org/10.1111/j.2517-6161.1995.tb02031.x)
